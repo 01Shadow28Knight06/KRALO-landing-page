@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  html {
+    /* Ultra-crisp typography rendering, zero blurriness */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #0F172A;
+    font-size: 1.0625rem; /* 17px base */
+    line-height: 1.65;
+    font-feature-settings: "rlig" 1, "calt" 1, "cv02" 1, "cv03" 1, "cv04" 1;
+    overflow-x: hidden;
+    letter-spacing: -0.011em;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: #0F172A;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+  }
+}
+
+/* Docker style technical grid pattern (bright white background with subtle engineering grid) */
+.docker-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+}
+
+.docker-grid-fine {
+  background-size: 20px 20px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 102, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 102, 255, 0.05) 1px, transparent 1px);
+}
+
+.docker-dots {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.09) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Crisp Clean Technical Cards */
+.docker-card {
+  background-color: #ffffff;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 1px 2px -1px rgba(15, 23, 42, 0.03);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.docker-card:hover {
+  border-color: #0066FF;
+  box-shadow: 0 10px 25px -5px rgba(0, 102, 255, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+  transform: translateY(-2px);
+}
+
+/* High contrast engineering console (dark slate for technical code blocks) */
+.docker-terminal {
+  background-color: #0B0F19;
+  border: 1px solid #1E293B;
+  color: #F8FAFC;
+}
+
+/* Animated pipeline beam in Docker blue */
+@keyframes flowBeamBlue {
+  0% {
+    stroke-dashoffset: 60;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.pipeline-beam-blue {
+  stroke-dasharray: 6 10;
+  animation: flowBeamBlue 1.6s linear infinite;
+}
+
+/* Button & badge utility classes */
+.btn-docker-primary {
+  background-color: #0066FF;
+  color: #ffffff;
+  font-weight: 600;
+  transition: all 0.15s ease-in-out;
+}
+.btn-docker-primary:hover {
+  background-color: #0052CC;
+  box-shadow: 0 4px 14px 0 rgba(0, 102, 255, 0.39);
+}
+
+.btn-docker-secondary {
+  background-color: #ffffff;
+  color: #0F172A;
+  border: 1px solid #CBD5E1;
+  font-weight: 600;
+  transition: all 0.15s ease-in-out;
+}
+.btn-docker-secondary:hover {
+  background-color: #F8FAFC;
+  border-color: #94A3B8;
+  color: #0066FF;
+}
+
+/* Custom scrollbar clean */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}

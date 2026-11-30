@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 180" fill="none">
+  <defs>
+    <linearGradient id="shield-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+    <radialGradient id="shield-core" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Outer Shield Aura -->
+  <path d="M80 15 L140 40 C140 100 110 145 80 165 C50 145 20 100 20 40 Z" fill="#091428" stroke="url(#shield-grad)" stroke-width="2.5" />
+  
+  <!-- Inner Shield Core -->
+  <path d="M80 25 L130 46 C130 96 105 135 80 152 C55 135 30 96 30 46 Z" fill="url(#shield-core)" />
+
+  <!-- Security Check Icon -->
+  <path d="M60 85 L73 98 L104 65" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  
+  <!-- Subtle Badge Text -->
+  <text x="80" y="125" font-family="monospace" font-size="9" fill="#7dd3fc" text-anchor="middle" font-weight="bold">99.95% SLA</text>
+</svg>

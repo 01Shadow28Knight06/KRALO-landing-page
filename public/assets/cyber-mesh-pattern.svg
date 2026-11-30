@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255, 255, 255, 0.06)" stroke-width="1" />
+      <circle cx="40" cy="40" r="1.5" fill="rgba(56, 189, 248, 0.35)" />
+      <circle cx="0" cy="0" r="1.5" fill="rgba(56, 189, 248, 0.35)" />
+    </pattern>
+  </defs>
+  <rect width="120" height="120" fill="url(#grid-pattern)" />
+</svg>

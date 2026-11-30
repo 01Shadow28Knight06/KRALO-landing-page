@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 220" fill="none">
+  <defs>
+    <linearGradient id="bridge-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="50%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+  </defs>
+
+  <!-- Legacy Monolith Block (Left) -->
+  <g transform="translate(30, 45)">
+    <rect width="110" height="130" rx="14" fill="#18131e" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 4" />
+    <circle cx="55" cy="40" r="16" fill="rgba(245, 158, 11, 0.15)" />
+    <!-- Monolith Server stack -->
+    <rect x="35" y="32" width="40" height="6" rx="2" fill="#f59e0b" />
+    <rect x="35" y="42" width="40" height="6" rx="2" fill="#d97706" />
+    <text x="55" y="75" font-family="monospace" font-size="10" fill="#fcd34d" text-anchor="middle" font-weight="bold">LEGACY CORE</text>
+    <text x="55" y="90" font-family="sans-serif" font-size="8" fill="#94a3b8" text-anchor="middle">Old DB & Systems</text>
+    <text x="55" y="112" font-family="monospace" font-size="8" fill="#ef4444" text-anchor="middle">Slow / Fragile</text>
+  </g>
+
+  <!-- Modern API Gateway Bridge (Center) -->
+  <g transform="translate(180, 30)">
+    <rect width="100" height="160" rx="18" fill="#081e2b" stroke="#38bdf8" stroke-width="2.5" />
+    <!-- Glowing Center Pill -->
+    <circle cx="50" cy="45" r="20" fill="rgba(56, 189, 248, 0.2)" />
+    <path d="M42 45 L50 38 L58 45 L50 52 Z" fill="#38bdf8" />
+    <text x="50" y="85" font-family="monospace" font-size="11" fill="#7dd3fc" text-anchor="middle" font-weight="bold">KRALO BRIDGE</text>
+    <text x="50" y="102" font-family="sans-serif" font-size="8" fill="#e2e8f0" text-anchor="middle">REST / GraphQL</text>
+    <text x="50" y="116" font-family="sans-serif" font-size="8" fill="#94a3b8" text-anchor="middle">Caching & Auth</text>
+    <text x="50" y="136" font-family="monospace" font-size="8" fill="#34d399" text-anchor="middle">Zero Downtime</text>
+  </g>
+
+  <!-- Modern Frontend & Mobile Client (Right) -->
+  <g transform="translate(320, 45)">
+    <rect width="110" height="130" rx="14" fill="#0b1e17" stroke="#10b981" stroke-width="1.5" />
+    <circle cx="55" cy="40" r="16" fill="rgba(16, 185, 129, 0.15)" />
+    <path d="M45 42 L52 48 L65 34" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" />
+    <text x="55" y="75" font-family="monospace" font-size="10" fill="#6ee7b7" text-anchor="middle" font-weight="bold">NEXT-GEN APPS</text>
+    <text x="55" y="90" font-family="sans-serif" font-size="8" fill="#94a3b8" text-anchor="middle">Web & Mobile UI</text>
+    <text x="55" y="112" font-family="monospace" font-size="8" fill="#34d399" text-anchor="middle">4x Faster</text>
+  </g>
+
+  <!-- Connector arrows with animated dashes -->
+  <path d="M 140 110 L 180 110" stroke="url(#bridge-grad)" stroke-width="3" stroke-dasharray="4 4" />
+  <path d="M 280 110 L 320 110" stroke="url(#bridge-grad)" stroke-width="3" stroke-dasharray="4 4" />
+</svg>

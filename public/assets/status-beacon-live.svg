@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <radialGradient id="beacon-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Radiating animated rings -->
+  <circle cx="50" cy="50" r="42" stroke="rgba(52, 211, 153, 0.2)" stroke-width="1.5" stroke-dasharray="3 3" />
+  <circle cx="50" cy="50" r="30" stroke="rgba(52, 211, 153, 0.4)" stroke-width="2" />
+  <circle cx="50" cy="50" r="18" fill="url(#beacon-glow)" opacity="0.6" />
+  
+  <!-- Core live dot -->
+  <circle cx="50" cy="50" r="10" fill="#10b981" />
+  <circle cx="50" cy="50" r="4" fill="#ffffff" />
+</svg>
