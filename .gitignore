@@ -32,3 +32,10 @@ yarn-error.log*
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# Scratch Scripts & Local Experiments (Docker Replicas, Scripts)
+.experiments/
+kralo-lite/
+__pycache__/
+*.py
+docker_full_raw.html

@@ -1,107 +1,147 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
-import { TerminalConsole } from "./TerminalConsole";
-import { ArrowRight, ShieldCheck, Zap, CheckCircle2, Box } from "lucide-react";
+import { ArrowRight, ShieldCheck, Zap, CheckCircle2 } from "lucide-react";
 
 export function Hero() {
-  return (
-    <section className="relative min-h-[90vh] pt-36 pb-20 flex items-center justify-center overflow-hidden bg-white">
-      {/* Docker style grid background */}
-      <div className="absolute inset-0 docker-grid pointer-events-none opacity-80" />
+  const [cursorPos, setCursorPos] = useState({ x: 50, y: 50 });
 
-      {/* Top subtle blue glow */}
-      <div className="absolute top-10 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-docker-100/60 blur-[100px] rounded-full pointer-events-none" />
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    setCursorPos({ x, y });
+  };
+
+  return (
+    <section className="relative pt-32 pb-24 lg:pt-40 lg:pb-32 overflow-hidden bg-[#101010] text-[#FFFDFA] rounded-b-[40px] lg:rounded-b-[48px] shadow-2xl">
+      {/* Sutil haz azul en el fondo */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#0056E0]/20 blur-[130px] rounded-full pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           
-          {/* Left / Main text column */}
-          <div className="lg:col-span-7 space-y-7 text-center lg:text-left">
-            {/* Top engineering badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-slate-800 text-xs font-mono font-medium">
-              <Box className="w-3.5 h-3.5 text-docker-500" />
-              <span>Contenedores Docker & Arquitectura Cloud para PYMEs</span>
+          {/* Columna Izquierda: Mensaje Persuasivo */}
+          <div className="lg:col-span-7 space-y-7 text-left">
+            {/* Micro-etiqueta Técnica (CERO PÍLDORA) */}
+            <div className="eyebrow-box dark">
+              <span className="dot"></span>
+              <span>Arquitectura Cloud & DevOps para PYMEs</span>
             </div>
 
-            {/* Main title - bold, clean, massive */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slateDark-900 leading-[1.1]">
-              Hacemos que la tecnología de tu empresa{" "}
-              <span className="text-docker-500">
-                funcione sin fallar ni costar de más.
+            {/* Titular Monumental */}
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-[#FFFDFA] leading-[1.04] font-display">
+              Construimos la infraestructura <br />
+              <span className="text-[#BDB5AC] font-light">
+                para los negocios que no pueden permitirse fallar.
               </span>
             </h1>
 
-            {/* Subheading - ultra-sharp, high-contrast, no slop */}
-            <p className="text-lg sm:text-xl text-slate-700 max-w-2xl leading-relaxed mx-auto lg:mx-0">
-              Modernizamos tus sistemas y servidores para que nunca se caigan en días de venta alta, conectamos tus ventas con WhatsApp y recortamos entre un <strong className="text-slateDark-900 font-bold">30% y 50%</strong> lo que pagas de nube. Sin tecnicismos raros: directo al resultado.
+            {/* Subtítulo de Negocio */}
+            <p className="text-lg sm:text-xl text-[rgba(255,253,250,0.78)] max-w-2xl leading-relaxed font-body">
+              Eliminamos caídas en días de quincena, reducimos entre un <strong className="text-[#FFFDFA] font-bold">30% y 50%</strong> tu factura de nube y conectamos tus ventas en tiempo real con WhatsApp. Cero tecnicismos vacíos: ingeniería de software respaldada por código documentado y propiedad 100% tuya.
             </p>
 
-            {/* Action buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-              <Link
-                href="#contacto"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-14 px-8 rounded-lg font-semibold text-base text-white bg-docker-500 hover:bg-docker-600 shadow-sm transition-all duration-150 hover:shadow-docker-glow active:scale-[0.98]"
+            {/* Botones Técnicos */}
+            <div className="flex flex-col sm:flex-row items-center gap-4 pt-2">
+              <a
+                href="https://wa.me/525544783528?text=Hola%20KRALO,%20quiero%20agendar%20un%20diagnóstico%20técnico%20de%20mi%20infraestructura"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 h-12 px-7 rounded-[4px] font-semibold text-sm text-[#FFFDFA] bg-[#0056E0] hover:bg-[#003EB0] shadow-sm transition-all duration-200 active:scale-[0.985]"
               >
-                <span>Solicitar Diagnóstico Express</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+                <span>Agendar Evaluación por WhatsApp</span>
+                <span className="font-mono">↗</span>
+              </a>
 
               <Link
-                href="#arquitectura"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-14 px-8 rounded-lg font-semibold text-base text-slate-800 bg-white hover:bg-slate-50 border border-slate-300 shadow-subtle transition-all duration-150"
+                href="#comparativa"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-12 px-7 rounded-[4px] font-semibold text-sm text-[#FFFDFA] bg-white/5 hover:bg-white/10 border border-white/15 transition-all duration-200"
               >
-                <span>Explorar Arquitectura</span>
+                <span>Ver Análisis de Costos</span>
               </Link>
             </div>
 
-            {/* Trust highlights */}
-            <div className="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm text-slate-600 font-mono border-t border-slate-200">
-              <div className="flex items-center gap-2 justify-center lg:justify-start">
-                <CheckCircle2 className="w-4 h-4 text-docker-500 shrink-0" />
-                <span className="font-semibold text-slate-800">Zero-downtime deploys</span>
+            {/* Métricas de Confianza */}
+            <div className="pt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm text-[rgba(255,253,250,0.65)] font-mono border-t border-white/10">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-[#00D2B4] shrink-0" />
+                <span className="font-medium text-[#FFFDFA]">Zero-downtime deploys</span>
               </div>
-              <div className="flex items-center gap-2 justify-center lg:justify-start">
-                <ShieldCheck className="w-4 h-4 text-docker-500 shrink-0" />
-                <span className="font-semibold text-slate-800">Código 100% tuyo</span>
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-[#00D2B4] shrink-0" />
+                <span className="font-medium text-[#FFFDFA]">Código 100% tuyo</span>
               </div>
-              <div className="flex items-center gap-2 justify-center lg:justify-start">
-                <Zap className="w-4 h-4 text-docker-500 shrink-0" />
-                <span className="font-semibold text-slate-800">Respuesta &lt;24h directa</span>
+              <div className="flex items-center gap-2">
+                <Zap className="w-4 h-4 text-[#00D2B4] shrink-0" />
+                <span className="font-medium text-[#FFFDFA]">SLA 99.99% en CDMX</span>
               </div>
             </div>
           </div>
 
-          {/* Right column: Interactive Dev Console & Real-time Telemetry */}
+          {/* Columna Derecha: Terminal Interactiva con Haz Especular */}
           <div className="lg:col-span-5 flex flex-col items-center gap-4">
-            <div className="w-full">
-              <TerminalConsole />
-            </div>
-
-            {/* Docker Technical Status Card */}
-            <div className="w-full bg-white p-4 rounded-xl border border-slate-200 shadow-card flex items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <img
-                  src="/assets/status-beacon-live.svg"
-                  alt="Live Status"
-                  className="w-8 h-8 shrink-0"
-                />
-                <div>
-                  <span className="text-xs font-mono text-slate-900 block font-bold">
-                    Monitoreo SLA Continuo
-                  </span>
-                  <span className="text-[11px] text-emerald-600 font-mono block font-semibold">
-                    Disponibilidad 99.95% verificada ● Cero caídas
-                  </span>
+            <div
+              onMouseMove={handleMouseMove}
+              className="w-full bg-[#1D1D1D]/90 border border-white/15 rounded-lg shadow-2xl overflow-hidden backdrop-blur-xl transition-all duration-200 relative group"
+              style={{
+                backgroundImage: `radial-gradient(450px circle at ${cursorPos.x}px ${cursorPos.y}px, rgba(45,45,45,0.95), rgba(20,20,20,0.92))`,
+              }}
+            >
+              <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 bg-black/40">
+                <div className="flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-white/20"></span>
                 </div>
-              </div>
-
-              <div className="hidden sm:block shrink-0">
-                <span className="text-xs font-mono font-bold text-docker-600 bg-blue-50 px-2.5 py-1 rounded border border-blue-200">
-                  FinOps -44.5%
+                <div className="font-mono text-xs text-white/50 tracking-wider">
+                  kralo-runtime :: cluster-mex-01
+                </div>
+                <span className="font-mono text-[10px] text-[#00D2B4] font-bold px-2 py-0.5 bg-[#00D2B4]/10 rounded-[2px]">
+                  ONLINE
                 </span>
               </div>
+
+              <div className="p-5 font-mono text-xs sm:text-sm text-[#D1D6FF] space-y-3">
+                <div className="flex items-center gap-2">
+                  <span className="text-[#00D2B4] select-none">$</span>
+                  <span className="text-white font-medium">kralo inspect --service core-erp</span>
+                </div>
+                <div className="text-[#8592FF] pl-4 text-xs space-y-1">
+                  <div>✔ Docker microVMs: 8 instanciadas</div>
+                  <div>✔ Zero-downtime deploy: ACTIVO</div>
+                  <div>✔ Latencia de red: 18ms (CDMX)</div>
+                </div>
+
+                <div className="flex items-center gap-2 pt-1">
+                  <span className="text-[#00D2B4] select-none">$</span>
+                  <span className="text-white font-medium">kralo cost-reduction audit</span>
+                </div>
+                <div className="pl-4 py-2 text-xs text-white bg-[#0056E0]/20 border-l-2 border-[#0056E0] rounded-r-[4px] space-y-0.5">
+                  <div className="text-white/60">Gasto previo nube: $4,200 USD/mes</div>
+                  <div className="font-bold text-[#FFFDFA]">
+                    Arquitectura KRALO: $1,850 USD/mes (-56%)
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 pt-1">
+                  <span className="text-[#00D2B4] select-none">$</span>
+                  <span className="text-white font-medium">kralo assistant infer --private-db</span>
+                </div>
+                <div className="pl-4 text-xs text-white/60">
+                  Cero fugas hacia terceros. Cifrado AES-256 en reposo.
+                </div>
+              </div>
+            </div>
+
+            {/* Tarjeta de Respaldo */}
+            <div className="w-full bg-[#1D1D1D] p-3.5 rounded-md border border-white/10 flex items-center justify-between text-xs font-mono text-white/70">
+              <span className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#00D2B4] animate-pulse"></span>
+                <span>Monitoreo 24/7 de Infraestructura</span>
+              </span>
+              <span className="text-white/40">CDMX · MEX</span>
             </div>
           </div>
 

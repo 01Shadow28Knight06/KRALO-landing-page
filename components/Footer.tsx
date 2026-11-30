@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Shield, ArrowUp, Box } from "lucide-react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 
 export function Footer() {
   const scrollToTop = () => {
@@ -10,124 +10,140 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-slate-200 bg-white text-slate-600 text-xs py-16 relative z-10">
+    <footer className="bg-[#F5F2EE] border-t border-[rgba(93,90,86,0.18)] pt-20 pb-12 relative z-10 text-[#5D5A56]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-slate-200">
-          
-          {/* Brand info */}
-          <div className="space-y-4 md:col-span-1">
-            <Link href="/" className="flex items-center gap-2.5">
-              <div className="h-8 w-8 rounded-lg bg-docker-500 flex items-center justify-center">
-                <img
-                  src="/assets/kralo-logo-symbol.svg"
-                  alt="KRALO Logo"
-                  className="w-5 h-5 object-contain invert brightness-0 filter"
-                />
+        
+        {/* Banner de Contacto Directo WhatsApp */}
+        <div id="contacto" className="bg-[#101010] text-[#FFFDFA] rounded-[24px] p-8 sm:p-14 mb-20 relative overflow-hidden shadow-2xl">
+          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#0056E0]/25 blur-[120px] rounded-full pointer-events-none" />
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="eyebrow-box dark">
+                <span className="dot"></span>
+                <span>Línea Directa de Ingeniería</span>
               </div>
-              <span className="text-xl font-bold tracking-tight text-slateDark-900 font-sans">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-display leading-[1.08] text-[#FFFDFA]">
+                Hablemos directamente de números, <br />
+                estabilidad y costos.
+              </h2>
+              <p className="text-base sm:text-lg text-[rgba(255,253,250,0.72)] max-w-xl font-body leading-relaxed">
+                Sin intermediarios ni ejecutivos de ventas sin perfil técnico. Te atenderá directamente un ingeniero de software de nuestro equipo central.
+              </p>
+            </div>
+
+            <div className="lg:col-span-5 bg-[#1D1D1D]/90 border border-white/15 rounded-xl p-6 sm:p-8 backdrop-blur-md space-y-5">
+              <span className="font-mono text-xs text-[#00D2B4] font-bold tracking-wider uppercase block">
+                ATENCIÓN INMEDIATA WHATSAPP
+              </span>
+              <div className="font-display text-2xl sm:text-3xl font-black text-[#FFFDFA]">
+                +52 55 4478 3528
+              </div>
+              <p className="text-xs sm:text-sm text-white/60 leading-relaxed font-body">
+                Compártenos qué sistema o servidor tienes hoy y te responderemos con una propuesta de diagnóstico técnico sin costo ni compromiso.
+              </p>
+              <a
+                href="https://wa.me/525544783528?text=Hola%20KRALO,%20quiero%20solicitar%20un%20diagnóstico%20técnico%20de%20mi%20infraestructura"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full flex items-center justify-center gap-2 py-3.5 rounded-[4px] bg-[#0056E0] hover:bg-[#003EB0] text-[#FFFDFA] font-semibold text-sm transition-all duration-200 active:scale-[0.985] shadow-lg"
+              >
+                <span>Abrir Chat de WhatsApp</span>
+                <span className="font-mono">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Columnas Principales del Footer */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-[rgba(93,90,86,0.14)]">
+          
+          {/* Info de Marca */}
+          <div className="space-y-4">
+            <Link href="/" className="flex items-center gap-3">
+              <div className="h-8 w-8 rounded-sm bg-[#0056E0] flex items-center justify-center">
+                <svg viewBox="0 0 24 24" className="w-4 h-4 fill-[#FFFDFA]">
+                  <path d="M4 4h4v16H4zm9 0l-5 8 5 8h5l-5-8 5-8z" />
+                </svg>
+              </div>
+              <span className="text-xl font-black tracking-tight text-[#1D1D1D] font-display">
                 KRALO
               </span>
             </Link>
-            <p className="text-slate-600 text-xs leading-relaxed">
-              Ingeniería de software, contenedores Docker, microservicios y optimización de costos cloud para PYMEs.
+            <p className="text-sm leading-relaxed text-[#5D5A56]">
+              Estudio de ingeniería tecnológica enfocado en arquitectura de infraestructura, contenedores Docker, MLOps e IA privada para PYMEs en México y Latinoamérica.
             </p>
-            <div className="flex items-center gap-2 text-[11px] font-mono text-emerald-600 font-semibold">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span>Todos los sistemas operativos</span>
+            <div className="flex items-center gap-2 text-xs font-mono text-[#0056E0] font-semibold">
+              <span className="w-2 h-2 rounded-full bg-[#00D2B4]"></span>
+              <span>Operación y Despliegues en Vivo</span>
             </div>
           </div>
 
-          {/* Navigation Links */}
+          {/* Navegación */}
           <div className="space-y-3">
-            <span className="text-slateDark-900 font-bold font-mono tracking-wider text-xs uppercase block">
+            <span className="text-[#1D1D1D] font-bold font-mono tracking-wider text-xs uppercase block">
               Navegación
             </span>
             <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link href="#servicios" className="hover:text-docker-500 transition-colors">
-                  Servicios de Ingeniería
-                </Link>
-              </li>
-              <li>
-                <Link href="#arquitectura" className="hover:text-docker-500 transition-colors">
-                  Arquitectura Interactiva
-                </Link>
-              </li>
-              <li>
-                <Link href="#metodologia" className="hover:text-docker-500 transition-colors">
-                  Metodología en 4 Fases
-                </Link>
-              </li>
-              <li>
-                <Link href="#stack" className="hover:text-docker-500 transition-colors">
-                  Stack Tecnológico
-                </Link>
-              </li>
-              <li>
-                <Link href="#contacto" className="hover:text-docker-500 transition-colors">
-                  Diagnóstico y Contacto
-                </Link>
-              </li>
+              <li><Link href="#servicios" className="hover:text-[#1D1D1D] transition-colors">Infraestructura & Contenedores</Link></li>
+              <li><Link href="#servicios" className="hover:text-[#1D1D1D] transition-colors">Inferencia Privada & MLOps</Link></li>
+              <li><Link href="#servicios" className="hover:text-[#1D1D1D] transition-colors">Automatización WhatsApp API</Link></li>
+              <li><Link href="#comparativa" className="hover:text-[#1D1D1D] transition-colors">Análisis de Costos Nube</Link></li>
+              <li><Link href="#contacto" className="hover:text-[#1D1D1D] transition-colors">Diagnóstico Técnico Express</Link></li>
             </ul>
           </div>
 
-          {/* Specialties */}
+          {/* Seguridad & NDA */}
           <div className="space-y-3">
-            <span className="text-slateDark-900 font-bold font-mono tracking-wider text-xs uppercase block">
-              Especialidades
+            <span className="text-[#1D1D1D] font-bold font-mono tracking-wider text-xs uppercase block">
+              Garantías de Ingeniería
             </span>
             <ul className="space-y-2.5 text-sm">
-              <li>Docker & Kubernetes</li>
-              <li>Cloud & FinOps (AWS / GCP)</li>
-              <li>MLOps & Inferencia Privada</li>
-              <li>Microservicios & Serverless</li>
-              <li>Modernización Legacy & APIs</li>
+              <li>Acuerdo NDA de Confidencialidad</li>
+              <li>Código 100% de tu Propiedad</li>
+              <li>Zero-Downtime Deployments</li>
+              <li>Reducción 30-50% Factura Cloud</li>
+              <li>Soporte de Emergencia en CDMX</li>
             </ul>
           </div>
 
-          {/* Direct Contact */}
+          {/* Contacto Oficial */}
           <div className="space-y-3">
-            <span className="text-slateDark-900 font-bold font-mono tracking-wider text-xs uppercase block">
-              Contacto Directo
+            <span className="text-[#1D1D1D] font-bold font-mono tracking-wider text-xs uppercase block">
+              Contacto Oficial
             </span>
-            <p className="text-slateDark-900 font-mono text-sm font-semibold">
-              contacto@kralo.tech
-            </p>
-            <a
-              href="https://wa.me/5215544783528?text=Hola%20KRALO,%20quisiera%20consultar%20sobre%20un%20proyecto"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-emerald-600 hover:text-emerald-700"
-            >
-              <span>WhatsApp: +52 55 4478 3528</span>
-            </a>
-            <p className="text-xs text-slate-500 leading-relaxed">
-              Atención técnica directa de ingenieros de software. Sin intermediarios ni compromisos comerciales forzados.
-            </p>
-            <div className="pt-2 flex items-center gap-2 text-[11px] text-slate-500 font-mono">
-              <Shield className="w-4 h-4 text-docker-500" />
-              <span>Acuerdos NDA de confidencialidad disponibles</span>
-            </div>
+            <ul className="space-y-2.5 text-sm">
+              <li>
+                <a href="https://wa.me/525544783528" target="_blank" rel="noopener noreferrer" className="hover:text-[#0056E0] font-medium">
+                  WhatsApp: +52 55 4478 3528
+                </a>
+              </li>
+              <li>contacto@kralo.tech</li>
+              <li>Ciudad de México, MX</li>
+              <li>Lunes a Sábado: 8:00 - 20:00 CST</li>
+            </ul>
           </div>
 
         </div>
 
-        {/* Bottom bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500 text-xs">
+        {/* Fila Legal */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
           <div>
-            © {new Date().getFullYear()} KRALO Tech Studio. Todos los derechos reservados.
+            © 2026 KRALO Tech Studio. Todos los derechos reservados.
           </div>
-
           <div className="flex items-center gap-6">
+            <span>Aviso de Privacidad</span>
+            <span>Términos de Servicio</span>
             <button
               onClick={scrollToTop}
-              className="flex items-center gap-1.5 hover:text-docker-500 transition-colors font-mono"
+              className="hover:text-[#1D1D1D] flex items-center gap-1 font-mono uppercase"
             >
-              <span>Volver arriba</span>
-              <ArrowUp className="w-3.5 h-3.5" />
+              <span>Subir</span>
+              <ArrowUp className="w-3 h-3" />
             </button>
           </div>
         </div>
+
       </div>
     </footer>
   );

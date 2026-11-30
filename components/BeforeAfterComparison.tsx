@@ -1,107 +1,91 @@
 "use client";
 
-import React, { useState } from "react";
-import { XCircle, CheckCircle2, AlertTriangle, ShieldCheck, Zap } from "lucide-react";
+import React from "react";
 
 export function BeforeAfterComparison() {
-  const [activeTab, setActiveTab] = useState<"before" | "after">("after");
-
   const comparisonItems = [
     {
-      title: "Costos e Infraestructura Cloud",
-      before: "Facturas de AWS/GCP infladas por instancias sobredimensionadas sin monitoreo y almacenamiento ocioso. Incertidumbre sobre el gasto mensual.",
-      after: "Arquitectura FinOps contenerizada en Docker: reducción directa del 30-50% con auto-escalado real y derechos de uso optimizados.",
+      dimension: "Facturación de Nube (AWS / Google Cloud)",
+      bad: "Sobreaprovisionamiento ciego. Gastos que suben mes con mes sin saber qué servicio está consumiendo presupuesto.",
+      kralo: "Contenedores Docker calibrados y apagado de recursos ociosos. Reducción comprobable del 30% al 50% en tu recibo mensual.",
     },
     {
-      title: "Despliegues y Mantenimiento",
-      before: "Despliegues manuales los fines de semana, errores inesperados por discrepancias de entorno y caídas del servicio durante horas.",
-      after: "Contenedores Docker y pipelines CI/CD automatizados en GitHub Actions: pases a producción en segundos con zero-downtime.",
+      dimension: "Comportamiento en Días de Tráfico Alto",
+      bad: "Servidor congelado, errores 502 Bad Gateway y caídas en plena quincena o campaña publicitaria con pérdida de ventas.",
+      kralo: "Arquitectura auto-escalable con balanceo de carga: la nube absorbe el pico y tú no tienes que reiniciar nada manualmente.",
     },
     {
-      title: "Procesamiento de Datos e Inferencia",
-      before: "Scripts frágiles en notebooks que fallan al escalar y ponen en riesgo la confidencialidad de la información interna.",
-      after: "Servicios de inferencia y bases vectoriales privadas (Qdrant) desplegadas en contenedores aislados con SLA y cifrado de extremo a extremo.",
+      dimension: "Atención de Prospectos Comerciales",
+      bad: "Leads dispersos en hojas de Excel. El equipo comercial tarda horas en contestar y la mitad de los prospectos se enfría.",
+      kralo: "Webhooks en tiempo real: sincronización de anuncios a WhatsApp Business y CRM en menos de 3 segundos con alertas automáticas.",
     },
     {
-      title: "Integración de Sistemas y CRM",
-      before: "Leads y transacciones duplicadas o perdidas por falta de sincronización, reportes manuales y retrasos operativos.",
-      after: "Webhooks resilientes, colas Redis y tracking server-side que conectan Landing Pages, CRM y ERP en tiempo real (<5 segundos).",
+      dimension: "Inteligencia Artificial y Datos Privados",
+      bad: "Uso descontrolado de ChatGPT por empleados con fuga de contratos confidenciales, balances contables y secretos comerciales.",
+      kralo: "Modelos privados desplegados en tu propio servidor con cifrado de extremo a extremo, base vectorial aislada y NDA firmado.",
+    },
+    {
+      dimension: "Propiedad Intelectual y Código",
+      bad: "Dependencia de agencias cerradas o freelancers que desaparecen dejando sistemas sin documentar que nadie más puede tocar.",
+      kralo: "Repositorio Git bajo tu control absoluto, pipelines de despliegue automatizado CI/CD y documentación técnica paso a paso.",
     },
   ];
 
   return (
-    <section className="py-24 bg-slate-50 relative border-t border-slate-200">
+    <section id="comparativa" className="py-24 sm:py-32 bg-[#EFECE6] border-y border-[rgba(93,90,86,0.18)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-slate-800 text-xs font-mono mb-4 shadow-subtle">
-            <Zap className="w-3.5 h-3.5 text-docker-500" />
-            <span>Impacto Técnico y Operativo</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slateDark-900 tracking-tight">
-            El antes y el después en la infraestructura de tu empresa
-          </h2>
-          <p className="text-base sm:text-lg text-slate-600 mt-4 leading-relaxed">
-            La diferencia técnica y de negocio entre la incertidumbre operativa y una arquitectura modular estandarizada.
-          </p>
-
-          {/* Switcher Toggle */}
-          <div className="inline-flex p-1.5 rounded-xl bg-white border border-slate-200 shadow-subtle mt-8">
-            <button
-              onClick={() => setActiveTab("before")}
-              className={`px-6 py-3 rounded-lg text-sm font-semibold transition-all duration-150 flex items-center gap-2 ${
-                activeTab === "before"
-                  ? "bg-rose-50 text-rose-700 border border-rose-200 shadow-sm"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              <AlertTriangle className="w-4 h-4 text-rose-600" />
-              <span>Antes de KRALO (El Caos Típico)</span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab("after")}
-              className={`px-6 py-3 rounded-lg text-sm font-semibold transition-all duration-150 flex items-center gap-2 ${
-                activeTab === "after"
-                  ? "bg-docker-500 text-white shadow-sm"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              <ShieldCheck className="w-4 h-4 text-white" />
-              <span>Con KRALO (Ingeniería Robusta)</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Comparison Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {comparisonItems.map((item, idx) => (
-            <div
-              key={idx}
-              className={`p-8 rounded-2xl border transition-all duration-200 shadow-card ${
-                activeTab === "after"
-                  ? "bg-white border-docker-500 shadow-card-hover"
-                  : "bg-white border-rose-300 shadow-sm"
-              }`}
-            >
-              <div className="flex items-center gap-3 mb-3">
-                {activeTab === "after" ? (
-                  <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0" />
-                ) : (
-                  <XCircle className="w-6 h-6 text-rose-600 shrink-0" />
-                )}
-                <h3 className="text-lg font-bold text-slateDark-900 font-sans">
-                  {item.title}
-                </h3>
-              </div>
-
-              <p className={`text-base leading-relaxed ${
-                activeTab === "after" ? "text-slate-700 font-medium" : "text-slate-600"
-              }`}>
-                {activeTab === "after" ? item.after : item.before}
-              </p>
+        
+        {/* Encabezado */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+          <div className="max-w-2xl space-y-4">
+            <div className="eyebrow-box" style={{ background: "rgba(255,253,250,0.9)" }}>
+              <span className="dot"></span>
+              <span>Análisis de Impacto Real</span>
             </div>
-          ))}
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#1D1D1D] tracking-tight font-display leading-[1.08]">
+              El costo oculto de parchar sistemas vs. <br />
+              la arquitectura KRALO.
+            </h2>
+          </div>
+          <p className="text-base sm:text-lg text-[#5D5A56] max-w-md font-body leading-relaxed">
+            Los problemas de TI no son solo técnicos; son financieros. Cada minuto que tu sistema cae en día de cobro o cada lead no atendido cuesta dinero.
+          </p>
         </div>
+
+        {/* Matriz Editorial de Comparativa */}
+        <div className="bg-[#FFFDFA] border border-[rgba(93,90,86,0.22)] rounded-[20px] overflow-hidden shadow-lg">
+          <div className="hidden md:grid grid-cols-12 bg-[#FAF8F5] px-8 py-5 border-b border-[rgba(93,90,86,0.14)] font-mono text-xs uppercase tracking-wider text-[#5D5A56] font-bold">
+            <div className="col-span-4">Dimensión Operativa</div>
+            <div className="col-span-4">Infraestructura Improvisada</div>
+            <div className="col-span-4 text-[#0056E0]">Estándar de Ingeniería KRALO</div>
+          </div>
+
+          <div className="divide-y divide-[rgba(93,90,86,0.12)]">
+            {comparisonItems.map((item, idx) => (
+              <div
+                key={idx}
+                className="grid grid-cols-1 md:grid-cols-12 px-6 sm:px-8 py-6 gap-3 md:gap-6 items-center hover:bg-[#F5F2EE]/40 transition-colors"
+              >
+                <div className="col-span-4 font-display font-bold text-[#1D1D1D] text-base sm:text-lg">
+                  {item.dimension}
+                </div>
+                <div className="col-span-4 text-sm sm:text-[15px] text-[#7A736B] leading-relaxed">
+                  <span className="md:hidden font-mono text-[11px] font-bold text-rose-700 block mb-1">
+                    ANTES / CAOS:
+                  </span>
+                  {item.bad}
+                </div>
+                <div className="col-span-4 text-sm sm:text-[15px] text-[#0056E0] font-medium leading-relaxed">
+                  <span className="md:hidden font-mono text-[11px] font-bold text-[#0056E0] block mb-1">
+                    CON KRALO:
+                  </span>
+                  {item.kralo}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
       </div>
     </section>
   );
